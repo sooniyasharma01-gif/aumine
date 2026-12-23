@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "./Rates.css";
 import useScrollReveal from "../hooks/useScrollReveal";
-import useRemoteConfig from "../hooks/useRemoteConfig";
 import g8Img from "../assets/GalleryImg/g8.jpeg";
 
 const rates = [
@@ -46,7 +45,6 @@ export default function Rates() {
   const included = useScrollReveal();
   const notes = useScrollReveal();
   const couples = useScrollReveal();
-  const config = useRemoteConfig();
   const [stickyVisible, setStickyVisible] = useState(false);
 
   useEffect(() => {
@@ -57,7 +55,6 @@ export default function Rates() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const WA_URL = `https://wa.me/${config.phone}?text=${encodeURIComponent("Hi Teena, I'd love to book a date with you.")}`;
 
   return (
     <div className="rates-page">
@@ -65,7 +62,7 @@ export default function Rates() {
       {/* STICKY BOOK BAR (mobile) */}
       <div className={`sticky-book-bar ${stickyVisible ? "visible" : ""}`}>
         <span className="sticky-book-bar-text">From <strong>AUD $300</strong></span>
-        <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="sticky-book-bar-btn">Book Now</a>
+        <a href="/date" className="sticky-book-bar-btn">Book Now</a>
       </div>
 
       {/* PROFILE IMAGE */}
@@ -93,11 +90,20 @@ export default function Rates() {
         <p className="deposit-card-title">Booking & Deposit</p>
         <div className="deposit-row">
           <span className="deposit-icon">💳</span>
-          <span>A <strong>$100 deposit</strong> is due via <strong>PayID</strong> at the time of booking — this goes towards your total. The remainder is paid prior to our meeting.</span>
+          <span>A <strong>AUD $100 deposit</strong> is required at the time of booking — paid to my Indian account. This goes towards your total. The remainder is paid the same way before we meet.</span>
         </div>
-        <div className="deposit-row">
+        <div className="deposit-row deposit-row--notice">
           <span className="deposit-icon">🇮🇳</span>
-          <span>Pay on my <strong>Indian account</strong> and get <strong>10% off</strong> the total rate.</span>
+          <div className="deposit-notice-body">
+            <p className="deposit-notice-title">Indian Account Payments Only</p>
+            <p>All payments are accepted exclusively via my <strong>Indian bank account</strong>. This applies to the full rate.</p>
+            <ul className="deposit-notice-list">
+              <li><strong>Indian account transfer only.</strong> — I don't accept PayID, PayPal, crypto, or Australian bank transfers.</li>
+              <li><strong>10% off.</strong> — Pay via my Indian account and get 10% off the total rate.</li>
+              <li><strong>Simple and clear.</strong> — Your payment shows on your statement as an international transfer.</li>
+            </ul>
+            <p className="trust-block-footer">Account details are shared privately once we've confirmed a date. Message me to get started.</p>
+          </div>
         </div>
         <div className="deposit-row deposit-row--trust">
           <span className="deposit-icon">🛡️</span>
@@ -137,12 +143,12 @@ export default function Rates() {
         <div className="deposit-row">
           <span className="deposit-icon">🏦</span>
           <div className="payid-block">
-            <p className="payid-label">Pay via Bank Transfer</p>
-            <div className="bank-details" style={{marginTop: '8px'}}>
+            <p className="payid-label">Pay via Wise , Remilty , Tap Tap send or any international transfer app</p>
+            {/* <div className="bank-details" style={{marginTop: '8px'}}>
               <div className="bank-details-row"><span>Account Name</span><strong>Prabhjot Singh Sidhu</strong></div>
               <div className="bank-details-row"><span>BSB</span><strong>124-899</strong></div>
               <div className="bank-details-row"><span>Account Number</span><strong>670443398</strong></div>
-            </div>
+            </div> */}
           </div>
         </div>
         <div className="deposit-row">

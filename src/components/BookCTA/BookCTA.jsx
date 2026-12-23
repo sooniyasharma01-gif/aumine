@@ -8,7 +8,7 @@ export default function BookCTA() {
 
   const WA_URL = `https://wa.me/${config.phone}?text=${encodeURIComponent("Hi Teena, I'd love to book a date with you.")}`;
 
-  if (location.pathname === "/date") return null;
+  if (location.pathname === "/date" || location.pathname === "/rates") return null;
 
   return (
     <a
