@@ -3,7 +3,6 @@ import { Routes, Route, useLocation } from "react-router-dom";
 
 import Header      from "./components/Header/Header";
 import Footer      from "./components/Footer/Footer";
-import BookCTA     from "./components/BookCTA/BookCTA";
 import AgeGate     from "./components/AgeGate/AgeGate";
 import Loader      from "./components/Loader/Loader";
 import BackToTop   from "./components/BackToTop/BackToTop";
@@ -112,7 +111,6 @@ export default function App() {
       </main>
 
       <Footer />
-      <BookCTA />
       <BackToTop />
       <CookieBanner />
       <NotePopup />
